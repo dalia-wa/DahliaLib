@@ -1,25 +1,25 @@
 # DahliaLib
 
-**DahliaLib** adalah *library* Java buatan sendiri yang mengimplementasikan berbagai struktur data dan algoritma dasar secara manual (murni menggunakan *linked node* dan *array* tanpa bergantung pada koleksi bawaan `java.util`).
+**DahliaLib** is a custom Java library that implements fundamental data structures and algorithms from scratch—built purely with linked nodes and arrays without relying on built-in `java.util` collections.
 
 ---
 
-## Identitas Pembuat
+## Author
 
-* **Nama:** Dahlia Wahyuni
-* **NIM:** F1D02510047
-* **Program Studi:** Teknik Informatika (Kelas 3A)
-* **Mata Kuliah:** Algoritma dan Struktur Data
-
----
-
-## Tentang Proyek & Tujuan
-
-Proyek ini dibuat untuk memahami cara kerja internal dari struktur data dan algoritma fundamental di balik layar. Dengan membangun semuanya dari nol—mulai dari manajemen *pointer/node*, penanganan *exception* kustom, hingga algoritma pengurutan dan penelusuran graf—proyek ini menjadi sarana latihan sekaligus *library* sederhana yang siap digunakan untuk demo atau pengembangan lebih lanjut.
+* **Name:** Dahlia Wahyuni
+* **Student ID (NIM):** F1D02510047
+* **Major:** Informatics Engineering (Class 3A)
+* **Course:** Algorithms and Data Structures
 
 ---
 
-## Struktur Direktori
+## About the Project & Purpose
+
+This project was created to deeply understand how fundamental data structures and algorithms work under the hood. By implementing everything manually—from pointer/node management and custom exception handling to sorting algorithms and graph traversal—this repository serves both as a learning foundation and a clean, modular library ready for demonstrations or further expansion.
+
+---
+
+## Directory Structure
 
 ```text
 DahliaLib/
@@ -47,56 +47,57 @@ DahliaLib/
 ├── .gitignore
 └── README.md
 
-Penjelasan Singkat Modul
+Module Overview
 1. LinkedList (DahliaLinkedList)
-Implementasi singly linked list generik berbasis inner class Node. Mendukung penambahan elemen di awal (addFirst) dan di akhir (addLast), penghapusan elemen pertama (removeFirst), pengecekan ukuran (size), serta menampilkan isi list (display).
+A generic singly linked list built using an inner Node class. Supports inserting elements at the beginning (addFirst) and end (addLast), removing the first element (removeFirst), checking the list size (size), and printing all elements (display).
 
 2. stack (DahliaStack & EmptyStackException)
-Implementasi struktur data Stack dengan prinsip LIFO (Last In, First Out) berbasis linked node. Dilengkapi operasi push, pop, peek, isEmpty, size, dan display. Jika pop() atau peek() dipanggil saat kosong, akan melempar custom exception EmptyStackException.
+A Stack implementation following the LIFO (Last In, First Out) principle using linked nodes. Includes push, pop, peek, isEmpty, size, and display. Throws a custom EmptyStackException if pop() or peek() is called on an empty stack.
 
 3. queue (DahliaQueue & EmptyQueueException)
-Implementasi struktur data Queue dengan prinsip FIFO (First In, First Out) menggunakan pointer front dan rear. Mendukung operasi enqueue, dequeue, peek, isEmpty, size, dan display, serta dilengkapi custom exception EmptyQueueException saat antrean kosong.
+A Queue implementation following the FIFO (First In, First Out) principle using front and rear pointers. Includes enqueue, dequeue, peek, isEmpty, size, and display. Throws a custom EmptyQueueException when attempting to access or remove from an empty queue.
 
 4. sorting
-Berisi enam algoritma pengurutan untuk array bertipe int:
+Contains six sorting algorithms for integer arrays (int[]):
 
-BubbleSort: Membandingkan dan menukar elemen bersebelahan secara berulang hingga terurut (dilengkapi optimasi berhenti lebih awal jika tidak ada pertukaran).
+BubbleSort: Repeatedly compares and swaps adjacent elements until sorted, with an early-exit optimization when no swaps occur.
 
-SelectionSort: Mencari elemen terkecil di bagian belum terurut lalu menempatkannya di posisi depan.
+SelectionSort: Finds the minimum element from the unsorted portion and places it at the front.
 
-InsertionSort: Menyisipkan setiap elemen ke posisi yang tepat pada bagian array yang sudah terurut.
+InsertionSort: Inserts each element into its correct position within the already sorted portion of the array.
 
-ShellSort: Pengembangan dari Insertion Sort yang membandingkan elemen dengan jarak (gap) yang terus mengecil.
+ShellSort: A generalized version of Insertion Sort that compares elements separated by a shrinking gap.
 
-MergeSort: Menggunakan pendekatan divide and conquer dengan membagi array menjadi dua bagian lalu menggabungkannya kembali secara terurut.
+MergeSort: A divide-and-conquer algorithm that splits the array into halves and merges them back in sorted order.
 
-QuickSort: Menggunakan pendekatan divide and conquer dengan memilih sebuah pivot untuk mempartisi elemen yang lebih kecil dan lebih besar.
+QuickSort: A divide-and-conquer algorithm that partitions elements around a chosen pivot.
 
 5. tree (DahliaBinaryTree)
-Implementasi Binary Search Tree (BST) generik (Comparable) berbasis node dengan cabang left dan right. Mendukung penyisipan data (insert), pencarian (contains), pengecekan ukuran (size), serta tiga jenis penelusuran (traversal): Preorder, Inorder, dan Postorder.
+A generic Binary Search Tree (BST) (Comparable) built with left and right child nodes. Supports insert, contains, size, isEmpty, and three traversal methods: Preorder, Inorder, and Postorder.
 
 6. graph (DahliaGraph)
-Implementasi struktur data Graph menggunakan adjacency list (dengan inner class Vertex dan GraphEdge). Mendukung graf berarah (directed) maupun tak berarah (undirected) dengan bobot (weight) pada tiap edge. Fitur utamanya meliputi addVertex, addEdge, hasEdge, display, dan penelusuran BFS (Breadth-First Search) yang menggunakan antrean buatan sendiri.
+A Graph implementation using an adjacency list (via inner Vertex and GraphEdge classes). Supports both directed and undirected weighted graphs. Key operations include addVertex, addEdge, hasEdge, display, and BFS (Breadth-First Search) powered by a custom array-based queue.
 
 7. Main.java
-Titik masuk utama program (entry point) yang mengimpor dan mendemonstrasikan seluruh modul di atas secara berurutan.
+The entry point of the project that imports and demonstrates every module sequentially.
 
-Cara Compile dan Menjalankan
-Buka terminal di dalam folder DahliaLib, lalu jalankan perintah berikut (Windows):
+How to Compile and Run
+Open a terminal inside the DahliaLib directory and run (Windows):
+
 javac -d build Main.java LinkedList\DahliaLinkedList.java stack\EmptyStackException.java stack\DahliaStack.java graph\DahliaGraph.java queue\EmptyQueueException.java queue\DahliaQueue.java sorting\BubbleSort.java sorting\SelectionSort.java sorting\InsertionSort.java sorting\ShellSort.java sorting\MergeSort.java sorting\QuickSort.java tree\DahliaBinaryTree.java
 java -cp build Main
 
-Status Pengembangan
+Development Status
 [x] LinkedList
 
 [x] stack
 
 [x] queue
 
-[x] sorting (6 algoritma)
+[x] sorting (6 algorithms)
 
 [x] tree
 
 [x] graph
 
-[x] Main.java (Demo terintegrasi)
+[x] Main.java (Integrated demo)
